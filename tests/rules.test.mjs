@@ -659,6 +659,17 @@ describe("티켓·프레임", () => {
     await assertFails(db(B).doc(p + "members/" + A).set({ name: "앨리스", color: "#c8352b", img: "", fr: "hat" }));
   });
 
+  test("지각 송부 기록은 본인 답변 문서에 3개까지", async () => {
+    await fullRoom();
+    const p = "rooms/" + RID + "/";
+    await assertSucceeds(db(A).doc(p + "answers/" + A).set({ a: { 1: "늦은 답" }, r: {}, l: { 1: 1 } }));
+    await assertSucceeds(db(A).doc(p + "answers/" + A).set({ a: { 1: "늦은 답", 2: "둘" }, l: { 1: 1, 2: 2 } }, { merge: true }));
+    await assertSucceeds(db(A).doc(p + "answers/" + A).set({ a: { 3: "셋" }, l: { 3: 3 } }, { merge: true }));
+    await assertFails(db(A).doc(p + "answers/" + A).set({ a: { 4: "넷" }, l: { 4: 4 } }, { merge: true }));
+    await assertFails(db(A).doc(p + "answers/" + A).update({ l: "x" }));
+    await assertFails(db(B).doc(p + "answers/" + A).set({ a: { 5: "남의 것" }, l: { 5: 5 } }, { merge: true }));
+  });
+
   test("한마디 이어 두기·해시태그·최근 본 한마디는 본인 프로필에만, 정해진 모양으로", async () => {
     await fullRoom();
     const p = "rooms/" + RID + "/";

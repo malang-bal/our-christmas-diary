@@ -91,7 +91,21 @@ main .sheet .card:last-child{border-bottom:0}
 @media (max-width:560px){.tabs{flex-wrap:nowrap;gap:6px;justify-content:center;padding:0 4px}.tabs button{flex:1 1 0;min-width:0;justify-content:center;gap:2px;padding:8px 0;font-size:12.5px;letter-spacing:-.4px;white-space:nowrap}.tabs button .ti{width:16px;height:16px;flex:none}.tabs button:not(.on){flex:0 0 42px}.tabs button.on{flex:0 0 auto;padding:8px 14px}.tabs button:not(.on) .tl{display:none}}
 .ti{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wcard{--r:14px;background:#fff;padding:14px 18px;margin-bottom:12px;-webkit-mask:radial-gradient(var(--r) at 0 0,#0000 calc(var(--r) - 1px),#000 var(--r)) 0 0/51% 51% no-repeat,radial-gradient(var(--r) at 100% 0,#0000 calc(var(--r) - 1px),#000 var(--r)) 100% 0/51% 51% no-repeat,radial-gradient(var(--r) at 0 100%,#0000 calc(var(--r) - 1px),#000 var(--r)) 0 100%/51% 51% no-repeat,radial-gradient(var(--r) at 100% 100%,#0000 calc(var(--r) - 1px),#000 var(--r)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(var(--r) at 0 0,#0000 calc(var(--r) - 1px),#000 var(--r)) 0 0/51% 51% no-repeat,radial-gradient(var(--r) at 100% 0,#0000 calc(var(--r) - 1px),#000 var(--r)) 100% 0/51% 51% no-repeat,radial-gradient(var(--r) at 0 100%,#0000 calc(var(--r) - 1px),#000 var(--r)) 0 100%/51% 51% no-repeat,radial-gradient(var(--r) at 100% 100%,#0000 calc(var(--r) - 1px),#000 var(--r)) 100% 100%/51% 51% no-repeat}
-.wcard.lock{filter:grayscale(1)}.wcard.lock>*{opacity:.9}#view>.wcard:not(.savebar){padding-left:28px;padding-right:28px}
+.wcard.lock{filter:grayscale(1)}
+/* 지각 송부 */
+.wcard.lock.gl{filter:none!important;background:color-mix(in srgb,var(--paper) 72%,#a3a3a3)!important}.wcard.lock.gl>.gws,.wcard.lock.gl .pmk,.wcard.lock.gl .wans,.wcard.lock.gl .gtag:not(.late){filter:grayscale(1)}
+.wcard.lock .glate{position:relative;z-index:3;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:7px 13px 7px 11px;border-radius:99px;border:0;background:var(--main);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px color-mix(in srgb,var(--main) 35%,transparent)}
+.wcard.lock .glate small{font-weight:600;opacity:.85;font-size:11.5px}
+.wcard.glw textarea{position:relative;z-index:3;min-height:84px}.wcard.lock.glw>.gws{filter:none}
+.glwn{position:relative;z-index:3;margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute2,#8a7a76)}.glwn b{color:var(--main)}
+.glwb{position:relative;z-index:3;display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.glwb button{border:0;border-radius:99px;padding:8px 16px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}.glwb .a{background:color-mix(in srgb,var(--txt) 9%,transparent);color:var(--txt)}.glwb .b{background:var(--main);color:#fff}.glwb .b:disabled{opacity:.6}
+.gtag.late{background:var(--main)!important;color:#fff!important;border-color:var(--main)!important;opacity:1!important}
+.plate{position:absolute;z-index:4;right:16px;bottom:12px;transform:rotate(-7deg);padding:4px 9px 3px;background:color-mix(in srgb,var(--paper) 55%,transparent);border:2.5px solid color-mix(in srgb,#c2492f 80%,transparent);border-radius:6px;color:color-mix(in srgb,#c2492f 85%,transparent);font-style:normal;font-weight:900;font-size:13px;letter-spacing:.12em;line-height:1.1;text-align:center;opacity:.85;pointer-events:none}
+.plate small{display:block;font-size:9px;letter-spacing:.06em;font-weight:800;margin-top:1px}
+.ans.glt{position:relative}.ans .ltag{display:inline-flex;align-items:center;margin-left:8px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--main) 14%,var(--paper));color:var(--main);font-size:11px;font-weight:800;vertical-align:1px;letter-spacing:0}
+.ans.glt .plate{right:2px;top:-4px;bottom:auto}
+.wcard.lock>*{opacity:.9}#view>.wcard:not(.savebar){padding-left:28px;padding-right:28px}
 .savebar.wcard{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;margin-bottom:12px;-webkit-mask:none;mask:none}
 .wq{font-size:14px;line-height:1.6;margin-bottom:8px}.wq b{font-size:16px;color:var(--sub)}.wq .spk{vertical-align:-3px}.wd{color:#a7b0ab;font-size:12px}
 .wans{white-space:pre-wrap;word-break:break-word;padding:2px 0;position:relative;top:-3px}
@@ -1583,7 +1597,7 @@ const BUILD_ID="1795625923009";
 <script>
 const XQ=["크리스마스를 기다리는 첫날. 나의 마음가짐은?", "크리스마스에 대한 나의 생각은?", "우리의 지난 크리스마스는 어땠을까?", "크리스마스에 받고 싶은 선물은?", "크리스마스에 주고 싶은 선물은?", "크리스마스에 먹고 싶은 케이크는?", "크리스마스 케이크는 제과점에서 구매 vs 직접 굽기", "크리스마스에 대한 추억을 한 가지 들려준다면?", "화이트 크리스마스 vs 그린 크리스마스", "트리 꾸미는 것을 좋아해?", "크리스마스를 보내고 싶은 장소는?", "크리스마스 저녁엔 음주 vs 맨정신", "크리스마스에 가장 어울리는 음료는 무엇일까?", "크리스마스를 맞아 인테리어에 변화를 준다면?", "캐롤은 언제부터 트는 것이 적당하다고 생각해?", "내가 산타를 믿었던 나이는?", "주변인에게 크리스마스 카드를 쓰는 편이야?", "수많은 연중행사 중 크리스마스의 순위를 정하자면?", "머리맡에 양말을 걸어둘 거야?", "크리스마스와 어울리는 향은?", "크리스마스와 어울리는 색은?", "크리스마스 하면 떠오르는 풍경은?", "크리스마스에 단 한 장의 사진을 찍을 수 있다면?", "너와 함께 크리스마스를 보내기로 한 이유는?", "함께 보낼 크리스마스에 대한 기대치는 몇 퍼센트?", "이브의 밤, 일찍 잘 생각이야?", "크리스마스에 너와 하고 싶은 일은?", "크리스마스 이브, 소원을 빈다면?", "크리스마스 당일, 너에게 하고 싶은 말은?", "메리 크리스마스! 내년에도 함께할 거지?"];let Q=XQ.slice();
 const $=s=>document.querySelector(s);
-let gAnsOk=false,gMemOk=false;let db=null,me=null,cfg=null,members={},answers={},arush={},tab="cal",sel=null,msgs=[],unsubChat=null,today=0,myDraft={},nick="",stickers=[],emotes=[],headers=[],draft={},bi=0,bt=null,says=[],tk={},pend={},stamps=[],stEd={open:false,img:null,zoom:1,ox:0,oy:0};
+let gAnsOk=false,gMemOk=false;let db=null,me=null,cfg=null,members={},answers={},arush={},alate={},tab="cal",sel=null,msgs=[],unsubChat=null,today=0,myDraft={},nick="",stickers=[],emotes=[],headers=[],draft={},bi=0,bt=null,says=[],tk={},pend={},stamps=[],stEd={open:false,img:null,zoom:1,ox:0,oy:0};
 
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function calcToday(){if(!cfg)return 0;const [y,m,d]=cfg.start.split("-").map(Number);const s=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.round((n-s)/864e5)+1}
@@ -1771,7 +1785,7 @@ setInterval(()=>document.querySelectorAll("[data-ago]").forEach(e=>e.textContent
 function stopChat(){if(unsubChat){unsubChat();unsubChat=null}msgs=[]}
 function viewDay(){
   const n=sel,live=n===today&&!CLOSED,p=partner();
-  const a=(id,cls)=>'<div class="ans '+cls+'"><b>'+esc(realName(id))+"</b>"+esc(answers[id]?.[n]||"아직 쓰지 않았어요")+"</div>";
+  const a=(id,cls)=>{const lt=answers[id]?.[n]&&(alate[id]||{})[n];return '<div class="ans '+cls+(lt?" glt":"")+'"><b>'+esc(realName(id))+(lt?'<span class="ltag">지각 송부 · '+lateFmt(lt)+'</span>':"")+"</b>"+esc(answers[id]?.[n]||"아직 쓰지 않았어요")+(lt?latePlate(lt):"")+"</div>"};
   $("#view").innerHTML='<div class="gtk"><div class="card dcard">'+stampArea(n,live)+'<div class="gadm2">ADMIT TWO · No. '+String(n).padStart(4,"0")+'</div><div class="dhead" style="'+dheadStyle(n,live)+'"><span class="gday">DAY '+n+'</span><span class="gdate">'+gDate(n)+'</span><span class="badge '+(live?"":"closed")+'">'+(live?"채팅 열림":"종료·보관됨")+'</span>'+stampText(n)+stampBtn(n,live)+'</div>'+stEditor(n,live)+'<div class="q">'+esc(Q[n-1])+"</div>"+a(me,"me")+(p?a(p,"you"):'<div class="note">상대가 아직 참여하지 않았어요.</div>')+
   '</div>'+gStub(n,live)+'</div><div class="card gchat"><div class="gchh gchh2"><span class="gcht">'+(live?"오늘의 대화":"그날의 대화")+'</span>'+gCapBtn(n)+'</div><div class="chat" id="chat"></div>'+(live?'<div class="row"><div class="ibox"><textarea id="ci" rows="1" placeholder="이 주제로 이야기해요" maxlength="500" autocomplete="off" enterkeyhint="send"></textarea><button class="ggift" id="ggift" type="button" hidden aria-label="오늘의 선물 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 7.15C10.1 3.45 5.8 2.45 5.7 4.95c-.1 1.9 3.3 2.3 6.3 2.2zM12 7.15c1.9-3.7 6.2-4.7 6.3-2.2.1 1.9-3.3 2.3-6.3 2.2z"/><path d="M10.9 8H3.1a.6.6 0 0 0-.6.6V12a.6.6 0 0 0 .6.6h7.8zM13.1 8h7.8a.6.6 0 0 1 .6.6V12a.6.6 0 0 1-.6.6h-7.8zM10.9 13.8H5a1 1 0 0 0-1 1v5.6a1 1 0 0 0 1 1h5.9zM13.1 13.8H19a1 1 0 0 1 1 1v5.6a1 1 0 0 1-1 1h-5.9z"/></svg><i class="gdot"></i></button><span class="gtip" id="gtip" hidden>오늘의 선물이 도착했어요</span></div><button class="btn pri sendb" id="cs" title="보내기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>':'<div class="row" style="justify-content:flex-start;align-items:center;gap:8px"><span class="note">이 날의 대화는 닫혔어요. 기록만 볼 수 있어요.</span></div>')+"</div>";
   wireStamp(n);
@@ -1819,12 +1833,16 @@ function viewWrite(){
     const a=r(),b=r(),c=r(),d=r(),e=r(),f=r(),g=r();return '<i class="pmk" style="left:calc(60% + (40% - 87px)*'+a.toFixed(3)+');top:calc(-30px + (100% - 41px)*'+b.toFixed(3)+');transform:rotate('+((c*2-1)*30).toFixed(1)+'deg)"></i>'+(d<.4?'<i class="pmk paw" data-c="'+[[e,f,g]].concat(Array.from({length:15},()=>[r(),r(),r()])).map(v=>v.map(x=>x.toFixed(3)).join(",")).join(";")+'"></i>':"")};
   const card=(n,lock)=>{const sv=mine[n]||"",inp=!lock&&(wEdit||dirty(n)||!sv);
     const rz=n===rushN,rd=!rz&&myR[n]&&mine[n];
-    const tg=rd?"긴급 송부":n>today?(n-today)+"일 뒤":n===today?"오늘":"마감";
-    return '<div class="wcard gw'+(lock?" lock":"")+(n===today?" gtd":"")+(rz?" grush":"")+'"><div class="gws" aria-hidden="true"><small>DAY</small><b>'+n+'</b><small>'+gDate(n).slice(5,10)+'</small></div><div class="gwb">'+(lock?stamp(n):"")+'<div class="wq"><b>'+esc(Q[n-1])+'</b><span class="gtag'+(rd?" rush":n===today?" on":n-today>=1&&n-today<=3?" d"+(n-today):"")+'">'+(rd?"✓ ":"")+tg+'</span></div>'+
+    const lt=lock&&(alate[me]||{})[n]&&sv,lc=lock&&!sv&&lateCan(n),le=lc&&lateEd===n;
+    const tg=lt?"✓ 지각 송부":rd?"긴급 송부":n>today?(n-today)+"일 뒤":n===today?"오늘":"마감";
+    if(le)return '<div class="wcard gw lock gl glw" data-ln="'+n+'"><div class="gws" aria-hidden="true"><small>DAY</small><b>'+n+'</b><small>'+gDate(n).slice(5,10)+'</small></div><div class="gwb">'+stamp(n)+'<div class="wq"><b>'+esc(Q[n-1])+'</b><span class="gtag">마감</span></div><textarea id="glta" maxlength="2000" placeholder="늦었지만 이 질문에 대한 내 답변을 적어요" aria-label="DAY '+n+' 지각 송부 답변"></textarea><p class="glwn">지각 송부 기회를 <b>1번</b> 써요 · 보낸 뒤에는 고칠 수 없어요</p><div class="glwb"><button type="button" class="a">취소</button><button type="button" class="b">지각 송부</button></div></div></div>';
+    return '<div class="wcard gw'+(lock?" lock":"")+(lt||lc?" gl":"")+(n===today?" gtd":"")+(rz?" grush":"")+'"><div class="gws" aria-hidden="true"><small>DAY</small><b>'+n+'</b><small>'+gDate(n).slice(5,10)+'</small></div><div class="gwb">'+(lock?stamp(n):"")+'<div class="wq"><b>'+esc(Q[n-1])+'</b><span class="gtag'+(lt?" late":rd?" rush":n===today?" on":n-today>=1&&n-today<=3?" d"+(n-today):"")+'">'+(rd?"✓ ":"")+tg+'</span></div>'+
       (rz?'<div class="grushn">오늘 답변을 아직 쓰지 않았어요. 지금 저장하면 <b>긴급 송부</b>로 바로 전달되고, 저장한 뒤에는 고칠 수 없어요.</div>':"")+
-      (inp?'<textarea data-n="'+n+'" maxlength="2000" placeholder="'+(rz?"오늘 질문에 대한 답변을 적어요":"이 질문에 대한 내 답변을 적어요")+'">'+esc(draft[n]??sv)+'</textarea>':'<div class="wans">'+(sv?esc(sv):'<span class="note">작성하지 않았어요</span>')+'</div>')+(!inp&&sv&&!lock&&!rz&&n>today&&sgCan()?sgCardBtn(n):"")+'</div></div>'};
+      (inp?'<textarea data-n="'+n+'" maxlength="2000" placeholder="'+(rz?"오늘 질문에 대한 답변을 적어요":"이 질문에 대한 내 답변을 적어요")+'">'+esc(draft[n]??sv)+'</textarea>':'<div class="wans">'+(sv?esc(sv):'<span class="note">작성하지 않았어요</span>')+'</div>')+(lc?'<button type="button" class="glate" data-ln="'+n+'">'+LATE_PEN+'지각 송부 <small>· 기회 '+lateLeft()+'번 남음</small></button>':"")+(lt?latePlate(alate[me][n]):"")+(!inp&&sv&&!lock&&!rz&&n>today&&sgCan()?sgCardBtn(n):"")+'</div></div>'};
   $("#view").innerHTML='<div class="savebar wcard"><span class="note gsbt"><span id="sst">'+(wEdit?"편집 중이에요":"저장한 답변은 편집 버튼으로 고쳐요")+'</span><span class="gsgc">'+sgCntTx()+'</span></span><span class="row" style="flex:none"><button class="btn" id="se">편집</button><button class="btn'+(anyD()?" pri":"")+'" id="sv">저장</button></span></div>'+ed.map(n=>card(n,0)).join("")+lk.map(n=>card(n,1)).join("");
   document.querySelectorAll("#view .gwgb").forEach(b=>b.onclick=()=>sgSendUI(+b.dataset.n));
+  document.querySelectorAll("#view .glate").forEach(b=>b.onclick=()=>{lateEd=+b.dataset.ln;render();setTimeout(()=>{const t=$("#glta");if(t){t.focus();t.closest(".wcard").scrollIntoView({block:"center",behavior:"smooth"})}},30)});
+  {const w=document.querySelector("#view .glw");if(w){const n=+w.dataset.ln;w.querySelector(".glwb .a").onclick=()=>{const t=$("#glta");if(t&&t.value.trim()&&!confirm("쓰던 지각 송부 답변을 지울까요?"))return;lateEd=0;render()};w.querySelector(".glwb .b").onclick=()=>lateSend(n)}}
   {const q=document.querySelector("#view .wcard:not(.savebar) .wq"),bb=q&&q.querySelector("b");if(bb){const d=bb.getBoundingClientRect().left-q.getBoundingClientRect().left;if(d>0&&d<60)$("#view").style.setProperty("--wi",d.toFixed(2)+"px")}}
   document.querySelectorAll("#view .wcard .pmk.paw").forEach(pw=>{const cd=pw.parentNode,st=cd.querySelector(".pmk:not(.paw)"),W=cd.clientWidth,H=cd.clientHeight,pw_=67,ph=69;
     const sx=st?st.offsetLeft:-999,sy=st?st.offsetTop:-999,sw=st?st.offsetWidth:0,sh=st?st.offsetHeight:0;let best=null;
@@ -1842,7 +1860,7 @@ function viewWrite(){
   $("#sv").onclick=async()=>{if(!gAnsOk)return;const next={...(answers[me]||{})},nr={...(arush[me]||{})};
     document.querySelectorAll("textarea[data-n]").forEach(t=>{const k=+t.dataset.n;if(k<today||k===today&&k!==rushN)return;if(t.value.trim())next[k]=t.value;else delete next[k]});
     if(rushN&&next[rushN]&&!mine[rushN])nr[rushN]=Date.now();
-    try{await db.doc(P("answers/"+me)).set({a:next,r:nr});answers[me]=next;arush[me]=nr;draft={};wEdit=false;render();$("#sst").textContent="저장됨 ✓";{const b=$("#sv");if(b){b.textContent="저장됨 ✓";setTimeout(()=>{if(b.isConnected)b.textContent="저장"},1200)}}}catch(e){$("#sst").textContent="저장 실패 — 권한을 확인해 주세요"}};
+    try{await db.doc(P("answers/"+me)).set({a:next,r:nr,...(Object.keys(alate[me]||{}).length?{l:alate[me]}:{})});/* 지각 송부 기록이 있을 때만 함께 저장 */answers[me]=next;arush[me]=nr;draft={};wEdit=false;render();$("#sst").textContent="저장됨 ✓";{const b=$("#sv");if(b){b.textContent="저장됨 ✓";setTimeout(()=>{if(b.isConnected)b.textContent="저장"},1200)}}}catch(e){$("#sst").textContent="저장 실패 — 권한을 확인해 주세요"}};
 }
 /* 시작 전에도 저장한 답변에 미리 넣을 수 있어요 (마지막 날 뒤로는 보낼 날이 없어요) */
 function sgCan(){return !!partner()&&!CLOSED&&today<Q.length}
@@ -1850,8 +1868,20 @@ function sgFor(n){return SGS.find(x=>x.from===me&&x.sd===n)}
 /* 저장한 답변 오른쪽 아래 선물 칸: 비어 있으면 회색, 넣으면 테마색 */
 function sgCardBtn(n){const g=sgFor(n);return '<div class="gwg"><button type="button" class="gwgb'+(g?" on":"")+'" data-n="'+n+'" aria-label="'+(g?"DAY "+n+" 답변에 넣은 선물 · "+esc(g.n):"DAY "+n+" 답변에 선물 넣기")+'" title="'+(g?esc(g.n):"선물 넣기")+'">'+GICO.replace(/width="14" height="14"/,'width="18" height="18"')+'</button></div>'}
 function sgCardSync(){document.querySelectorAll("#view .gwg").forEach(w=>{const b=w.querySelector(".gwgb");if(!b)return;const n=+b.dataset.n;w.outerHTML=sgCardBtn(n)});document.querySelectorAll("#view .gwgb").forEach(b=>b.onclick=()=>sgSendUI(+b.dataset.n))}
-function sgCntTx(){return sgCan()?"남은 선물 "+sgLeft()+" / "+SG_MAX:""}
-function sgCnt(){const c=document.querySelector(".gsgc");if(c)c.textContent=sgCntTx();sgCardSync()}
+function sgCntTx(){return (sgCan()?"남은 선물 "+sgLeft()+" / "+SG_MAX:"")+(today>1?'<span class="glc">'+(sgCan()?" · ":"")+"지각 송부 "+lateLeft()+" / "+LATE_MAX+"</span>":"")}
+/* ===== 지각 송부: 지난 날 중 내 답이 빈 날에 늦게라도 한 번 보내기 · 한 사람당 3번 · 보낸 뒤 고칠 수 없음 · 티켓 없음
+   answers/{나}.l = {일차: 보낸 시각} */
+const LATE_MAX=3;let lateEd=0;
+function lateLeft(){return Math.max(0,LATE_MAX-Object.keys(alate[me]||{}).length)}
+function lateCan(n){return !CLOSED&&gAnsOk&&!!me&&n>=1&&n<today&&!(answers[me]||{})[n]&&lateLeft()>0}
+function lateFmt(t){const d=new Date(+t||0);const z=v=>String(v).padStart(2,"0");return z(d.getMonth()+1)+"."+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes())}
+function latePlate(t){return '<i class="plate" aria-hidden="true">지각 도착<small>'+lateFmt(t)+'</small></i>'}
+const LATE_PEN='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+async function lateSend(n){const ta=$("#glta");const t=ta?ta.value.trim():"";if(!t){ta&&ta.focus();return}if(!lateCan(n))return;
+  const b=document.querySelector(".glwb .b");if(b){b.disabled=true;b.textContent="보내는 중…"}const ts=Date.now();
+  try{await db.doc(P("answers/"+me)).set({a:{[n]:t},l:{[n]:ts}},{merge:true});answers[me]={...(answers[me]||{}),[n]:t};alate[me]={...(alate[me]||{}),[n]:ts};lateEd=0;render();try{gToastMsg("DAY "+n+" 답변을 지각 송부했어요")}catch(e){}}
+  catch(e){if(b){b.disabled=false;b.textContent="지각 송부"}alert("보내지 못했어요 — 연결을 확인해 주세요")}}
+function sgCnt(){const c=document.querySelector(".gsgc");if(c)c.innerHTML=sgCntTx();sgCardSync()}
 function sgSendUI(n){const p=partner();if(!p||!n)return;const pn=realName(p),g=sgFor(n),left=sgLeft();
   if(n<=today){gToastMsg("이미 전달된 답변이에요");return}
   if(!g&&!left){gToastMsg("선물은 열 개까지 넣을 수 있어요 · 다른 답변의 선물을 빼면 다시 넣을 수 있어요");return}
@@ -2041,7 +2071,7 @@ function tkToast(list){if(!list.length)return;$("#tkt")?.remove();const n=tkHave
 /* 티켓 확인: 방을 볼 때 (답변·선물·한마디가 바뀔 때) 내 몫만 확인해서 받아요 */
 let tkBusy=false,tkT=0;function tkScanSoon(){clearTimeout(tkT);tkT=setTimeout(tkScan,600)}
 async function tkScan(){if(tkBusy||PREVIEW||!RID||!cfg||!me)return;tkBusy=true;try{const t=tkS(),got={},list=[],p=partner(),d0=new Date(2026,10,25);
-  if(gAnsOk&&p){for(let n=1;n<=Math.min(today,Q.length);n++){const k="a:"+RID+":"+n;if(t.aw[k])continue;if(gDateObj(n)<d0)continue;
+  if(gAnsOk&&p){for(let n=1;n<=Math.min(today,Q.length);n++){const k="a:"+RID+":"+n;if(t.aw[k])continue;if(gDateObj(n)<d0)continue;if((alate[me]||{})[n]||(alate[p]||{})[n])continue;/* 지각 송부로 채운 날은 티켓 없음 */
     if((answers[me]||{})[n]&&(answers[p]||{})[n]){got[k]=Date.now();list.push({k:"both",why:"DAY "+n+" 두 사람의 답변이 모두 도착했어요"})}}}
   for(const x of (typeof SGS!=="undefined"?SGS:[])){if(x.from!==me||!x.op||!(+x.oa>=TK_T0))continue;const k="g:"+RID+":"+x.id;if(t.aw[k])continue;got[k]=Date.now();list.push({k:"gift",why:"보낸 선물을 "+realName(x.to)+" 님이 확인했어요"})}
   for(let i=1;i<=Math.floor(t.sn/10);i++){const k="s:"+i;if(t.aw[k])continue;got[k]=Date.now();list.push({k:"say",why:"한마디 "+i*10+"개를 썼어요"})}
@@ -3829,7 +3859,7 @@ function closeRoom(){if(dotUn){try{dotUn()}catch(e){}dotUn=null}dotKey="";calDot
 function openRoom(rid,pv){
   closeRoom();RSEED=Math.floor(Math.random()*1e6);RID=rid;PREVIEW=!!pv;ensured=false;
   {const L0=gLoc();if(L0&&L0.v==="room"&&L0.id===rid&&Date.now()-(L0.t||0)<GIDLE)gRT=L0.tab||null}
-  cfg=null;members={};answers={};arush={};gAnsOk=false;gMemOk=false;headers=[];says=[];stamps=[];tab=gRT&&["home","cal","write","say","more"].includes(gRT)?gRT:"home";gRT=null;sel=null;draft={};wEdit=false;editing=null;pend={};tk={};today=0;Q=[];stEd={open:false,img:null,zoom:1,ox:0,oy:0};
+  cfg=null;members={};answers={};arush={};alate={};gAnsOk=false;gMemOk=false;headers=[];says=[];stamps=[];tab=gRT&&["home","cal","write","say","more"].includes(gRT)?gRT:"home";gRT=null;sel=null;draft={};wEdit=false;editing=null;pend={};tk={};today=0;Q=[];stEd={open:false,img:null,zoom:1,ox:0,oy:0};
   $("#mainApp").hidden=true;$("#roomApp").hidden=false;$("#view").innerHTML="";$("#tabs").innerHTML="";$("#talk").innerHTML="";$("#sub").textContent="불러오는 중…";$("#rtitle").textContent="";$("#rsub").hidden=true;renderBanner();window.scrollTo(0,0);
   const S=x=>{if(typeof x==="function")unsubs.push(x)};
   S(db.doc("rooms/"+rid).onSnapshot(s=>{if(RID!==rid)return;cfg=s.exists?{...s.data(),title:CONTENT.title,sub:CONTENT.sub,q:CONTENT.q,start:CONF.start}:null;
@@ -3838,7 +3868,8 @@ function openRoom(rid,pv){
   /* 캐시가 이미 최신이면 서버 확인 신호(fromCache:false)가 메타데이터 변경으로만 와요 → includeMetadataChanges로 받아요 */
   S(db.collection(P("members")).onSnapshot({includeMetadataChanges:true},s=>{if(RID!==rid)return;const w0=gMemOk;members={};s.docs.forEach(x=>members[x.id]=x.data());
     if(!(s.metadata&&s.metadata.fromCache))gMemOk=true;if(gMemOk&&!members[me]&&!CLOSED&&!ensured){ensured=true;const mr=db.doc(P("members/"+me));/* 서버에서 정말 없는지 한 번 더 확인하고 만들어요 (프로필 덮어쓰기 방지) */Promise.resolve().then(()=>mr.get({source:"server"})).then(d=>{if(!d.exists)return mr.set({name:UDOC?.name||"나",color:PL.main,img:""})}).catch(()=>{ensured=false})}if(gMemOk)tkMemSync();if(w0===gMemOk&&!s.docChanges().length)return;refresh()},e=>{$("#sub").textContent="데이터를 불러올 수 없어요."}));
-  S(db.collection(P("answers")).onSnapshot({includeMetadataChanges:true},s=>{if(RID!==rid)return;const w0=gAnsOk;answers={};arush={};s.docs.forEach(x=>{answers[x.id]=x.data().a||{};arush[x.id]=x.data().r||{}});if(!(s.metadata&&s.metadata.fromCache))gAnsOk=true;tkScanSoon();if(w0===gAnsOk&&!s.docChanges().length)return;refresh()},e=>{$("#sub").textContent="데이터를 불러올 수 없어요."}));
+  S(db.collection(P("answers")).onSnapshot({includeMetadataChanges:true},s=>{if(RID!==rid)return;const w0=gAnsOk;const lt0=alate;answers={};arush={};alate={};s.docs.forEach(x=>{answers[x.id]=x.data().a||{};arush[x.id]=x.data().r||{};alate[x.id]=x.data().l||{}});
+    /* 상대가 지각 송부하면 앱 안 알림 */if(w0){const p=partner();if(p)for(const k of Object.keys(alate[p]||{}))if(!(lt0[p]||{})[k])nEvent("q","✉ 지각 송부가 도착했어요",realName(p)+" 님이 DAY "+k+" 답변을 늦게 보냈어요")}if(!(s.metadata&&s.metadata.fromCache))gAnsOk=true;tkScanSoon();if(w0===gAnsOk&&!s.docChanges().length)return;refresh()},e=>{$("#sub").textContent="데이터를 불러올 수 없어요."}));
   const L=(c,fn)=>S(db.collection(c).orderBy("ts").onSnapshot(s=>{if(RID!==rid)return;fn(s.docs.map(x=>({id:x.id,...x.data()})))}));
   L(P("stamps"),a=>{stamps=a;refresh()});
   L(P("headers"),a=>{headers=a;renderBanner();if(tab==="more")refresh()});
