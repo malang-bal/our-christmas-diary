@@ -238,11 +238,14 @@ service cloud.firestore {
       match /answers/{aid} {
         allow read: if isMember(rid);
         allow create, update: if canWrite(rid) && aid == uid()
-          && request.resource.data.keys().hasOnly(['a', 'r'])
+          && request.resource.data.keys().hasOnly(['a', 'r', 'l'])
           && request.resource.data.a is map
           && request.resource.data.a.size() <= 30
           && request.resource.data.get('r', {}) is map
-          && request.resource.data.get('r', {}).size() <= 30;
+          && request.resource.data.get('r', {}).size() <= 30
+          // 지각 송부 기록 {일차: 보낸 시각} · 한 사람당 3번까지
+          && request.resource.data.get('l', {}) is map
+          && request.resource.data.get('l', {}).size() <= 3;
         allow delete: if false;
       }
 
