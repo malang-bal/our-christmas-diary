@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { calc, words, span } = createRequire(import.meta.url)("../public/recap.js");
+const { calc, words, span, title } = createRequire(import.meta.url)("../public/recap.js");
 
 const at = (d, h, m = 0, s = 0) => new Date(2026, 10, 25 + d, h, m, s).getTime();
 const base = () => ({
@@ -37,4 +37,20 @@ test("혼자이거나 기록이 없어도 멈추지 않아요", () => {
 test("낱말 고르기와 시간 표기", () => {
   assert.deepEqual(words("고양이가 노래를 들었어 퇴근했어"), ["고양이", "노래", "퇴근"]);
   assert.equal(span(80), "1분 20초"); assert.equal(span(40), "40초");
+});
+test("칭호: 기준을 넘으면 그 칭호, 바로 아래면 기본 칭호", () => {
+  const s = o => ({ solo: false, last: 30, both: 28, ids: ["a", "b"], ans: { a: 29, b: 29 }, charSum: 1000, same: [], stamp: 0, dice: 0, chat: 0, hour: Array(24).fill(0), callSum: 0, kk: 0, reply: 0, ...o });
+  const eq = (o, b) => assert.equal(title(s(o)).b, b), same = n => Array(n).fill({}), at = h => Array(24).fill(0).map((_, i) => (h[i] || 0));
+  const none = "두 사람";
+  eq({}, none); eq({ solo: true }, "한 사람"); eq({ both: 30 }, "개근 짝꿍");
+  eq({ same: same(12) }, "텔레파시 짝꿍"); eq({ same: same(11) }, none);
+  eq({ stamp: 30 }, "수집가 콤비"); eq({ stamp: 29 }, none);
+  eq({ dice: 60 }, "주사위 단짝"); eq({ dice: 59 }, none);
+  eq({ chat: 100, hour: at({ 23: 40, 14: 60 }) }, "수다 단짝"); eq({ chat: 100, hour: at({ 23: 39, 14: 61 }) }, none);
+  eq({ chat: 100, hour: at({ 7: 35, 14: 65 }) }, "아침 짝꿍");
+  eq({ callSum: 90 }, "다정한 사이"); eq({ callSum: 89 }, none);
+  assert.equal(title(s({ chat: 100, kk: 100 })).a, "웃음이 많은");
+  eq({ reply: 44 }, "답장 콤비"); eq({ reply: 45 }, none);
+  eq({ charSum: 58 * 120 }, "나눈 사이");
+  eq({ chat: 1500 }, "수다쟁이들"); eq({ chat: 1499 }, none);
 });
