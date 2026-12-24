@@ -824,6 +824,11 @@ body:has(#mainApp:not([hidden])):not(:has(#su-n)) #fb-out{display:none}
 #roomApp #stb{font-size:0;color:transparent;transition:background-color .15s,border-color .15s}
 #roomApp #stb:hover,#roomApp #stb:focus-visible{border-color:var(--main);background:color-mix(in srgb,var(--main) 22%,transparent);color:transparent;outline:0}
 #roomApp #stb:active{background:color-mix(in srgb,var(--main) 32%,transparent)}
+/* 뒤늦게 붙이기 */
+#roomApp #stb.late{justify-content:center;text-align:center;font-size:12px;font-weight:700;color:var(--mute2);z-index:2}
+#roomApp #stb.late:hover,#roomApp #stb.late:focus-visible{color:var(--main)}
+#roomApp .gsl{align-items:center}
+.gsl .gstl{margin-left:6px;padding:3px 9px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 /* 공용 이미지 편집기 */
 .stedit{border:0;padding:0;margin:14px 0 16px}
 .ged{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;border:1px dashed var(--perf,#cfc6b8);border-radius:12px}
@@ -1597,7 +1602,7 @@ const BUILD_ID="1795625923009";
 <script>
 const XQ=["크리스마스를 기다리는 첫날. 나의 마음가짐은?", "크리스마스에 대한 나의 생각은?", "우리의 지난 크리스마스는 어땠을까?", "크리스마스에 받고 싶은 선물은?", "크리스마스에 주고 싶은 선물은?", "크리스마스에 먹고 싶은 케이크는?", "크리스마스 케이크는 제과점에서 구매 vs 직접 굽기", "크리스마스에 대한 추억을 한 가지 들려준다면?", "화이트 크리스마스 vs 그린 크리스마스", "트리 꾸미는 것을 좋아해?", "크리스마스를 보내고 싶은 장소는?", "크리스마스 저녁엔 음주 vs 맨정신", "크리스마스에 가장 어울리는 음료는 무엇일까?", "크리스마스를 맞아 인테리어에 변화를 준다면?", "캐롤은 언제부터 트는 것이 적당하다고 생각해?", "내가 산타를 믿었던 나이는?", "주변인에게 크리스마스 카드를 쓰는 편이야?", "수많은 연중행사 중 크리스마스의 순위를 정하자면?", "머리맡에 양말을 걸어둘 거야?", "크리스마스와 어울리는 향은?", "크리스마스와 어울리는 색은?", "크리스마스 하면 떠오르는 풍경은?", "크리스마스에 단 한 장의 사진을 찍을 수 있다면?", "너와 함께 크리스마스를 보내기로 한 이유는?", "함께 보낼 크리스마스에 대한 기대치는 몇 퍼센트?", "이브의 밤, 일찍 잘 생각이야?", "크리스마스에 너와 하고 싶은 일은?", "크리스마스 이브, 소원을 빈다면?", "크리스마스 당일, 너에게 하고 싶은 말은?", "메리 크리스마스! 내년에도 함께할 거지?"];let Q=XQ.slice();
 const $=s=>document.querySelector(s);
-let gAnsOk=false,gMemOk=false;let db=null,me=null,cfg=null,members={},answers={},arush={},alate={},tab="cal",sel=null,msgs=[],unsubChat=null,today=0,myDraft={},nick="",stickers=[],emotes=[],headers=[],draft={},bi=0,bt=null,says=[],tk={},pend={},stamps=[],stEd={open:false,img:null,zoom:1,ox:0,oy:0};
+let gAnsOk=false,gMemOk=false;let db=null,me=null,cfg=null,members={},answers={},arush={},alate={},tab="cal",sel=null,msgs=[],unsubChat=null,today=0,myDraft={},nick="",stickers=[],emotes=[],headers=[],draft={},bi=0,bt=null,says=[],tk={},pend={},stamps=[],gStOk=false,stEd={open:false,img:null,zoom:1,ox:0,oy:0};
 
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function calcToday(){if(!cfg)return 0;const [y,m,d]=cfg.start.split("-").map(Number);const s=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.round((n-s)/864e5)+1}
@@ -1774,11 +1779,11 @@ function gStub(n,live){const y8=gDate(n).slice(0,10).replace(/\./g,"");
 document.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("gback");if(b)b.onclick=()=>goHome()});
 function viewCal(){
   stEd={open:false,img:null,zoom:1,ox:0,oy:0};
-  let h=gReceipt()+'<div class="gsl"><b>우표 시트 · '+Q.length+'일</b><span>소인 '+Math.max(0,Math.min(today-1,Q.length))+'개 찍힘</span></div><div class="gsh"><div class="grid">';
+  const em=stEmpty();let h=gReceipt()+'<div class="gsl"><b>우표 시트 · '+Q.length+'일</b><span>소인 '+Math.max(0,Math.min(today-1,Q.length))+'개 찍힘'+(em.length?' <button type="button" class="gstl" id="gstl" aria-label="빈 우표 '+em.length+'칸 · 늦게 붙이러 가기">빈 우표 '+em.length+'칸 채우기</button>':"")+'</span></div><div class="gsh"><div class="grid">';
   for(let n=1;n<=Q.length;n++){const open=n<=today,t=n===today,sp=stampPick(n);
     const mine=answers[me]?.[n]?"✓":"";
     h+='<button class="day '+(t?"today":open?(gDone(n)?"done":""):"lock")+'" data-n="'+n+'" aria-label="'+n+'일째'+(t?" · 오늘":open?"":" · 잠김")+'">'+(sp&&open?'<i class="gth"><i class="bgb" style="background-image:url('+esc(sp.img)+')"></i><i class="bgo"></i></i>':"")+'<span class="dt">'+n+"<small>"+(t?"오늘":open?"열림 "+mine:n+"일째")+"</small></span></button>"}
-  $("#view").innerHTML=h+"</div></div>";{const g=$("#ggo");if(g)g.onclick=()=>{sel=today;render();window.scrollTo(0,0)}}
+  $("#view").innerHTML=h+"</div></div>";{const g=$("#ggo");if(g)g.onclick=()=>{sel=today;render();window.scrollTo(0,0)}}{const g=$("#gstl");if(g)g.onclick=()=>{const n=stEmpty()[0];if(!n)return;sel=n;render();window.scrollTo(0,0)}}
   document.querySelectorAll(".day").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(n<=today){const y=window.scrollY;sel=n;render();document.body.style.minHeight=(y+window.innerHeight)+"px";window.scrollTo(0,y)}});
 }
 setInterval(()=>document.querySelectorAll("[data-ago]").forEach(e=>e.textContent=agoTxt(+e.dataset.ago)),5000);
@@ -2356,8 +2361,12 @@ function pawPlace(box,pm){var W=box.clientWidth,H=box.clientHeight,pw=pm.offsetW
 function stampArea(n,live){const a=stampsOf(n),mine=a.some(x=>x.uid===me);
   return '<div class="stamps">'+a.map((x,i)=>'<img class="stp" style="transform:rotate('+(i%2?3:-3)+'deg)" src="'+esc(x.img)+'" alt="">').join("")+'</div>'+(!live&&gPawDay(n)?'<i class="gpaw" data-c="'+pmCands(n+":hp",24)+'"></i>':"")+(live?"":'<i class="pmk" style="'+gPmStyle(n)+';background:rgba(0,0,0,.12);-webkit-mask:url('+PMK_URI+') center/contain no-repeat;mask:url('+PMK_URI+') center/contain no-repeat"></i>')}
 const EXPIC='<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M3 16.5l5-4 4 3 3-2.5 6 4.5"/></svg>';
-const stampBtn=(n,live)=>live?(!stampsOf(n).length&&!stEd.open?'<button class="btn stbtn" id="stb" aria-label="우표 붙이기" title="우표 붙이기"></button><input type="file" id="sfp" accept="image/*" hidden>':""):"";
-function stEditor(n,live){if(!live||!stEd.open||!stEd.img)return"";return '<div class="stedit" id="sted"></div>'}
+/* ===== 뒤늦게 붙이기: 지난 날 중 우표가 없는 날에 나중에라도 한 장 · 횟수 제한 없음 · 붙인 뒤 바꿀 수 없음 */
+const stLateCan=n=>!CLOSED&&gStOk&&!!me&&n>=1&&n<today&&n<=Q.length&&!stampsOf(n).length;
+const stEmpty=()=>{const a=[];for(let n=1;n<today&&n<=Q.length;n++)if(stLateCan(n))a.push(n);return a};
+const stOn=n=>stEd.open&&!!stEd.img&&stEd.n===n;
+const stampBtn=(n,live)=>{const lt=!live&&stLateCan(n),nm=lt?"우표 늦게 붙이기":"우표 붙이기";return (live||lt)&&!stampsOf(n).length&&!stOn(n)?'<button class="btn stbtn'+(lt?" late":"")+'" id="stb" aria-label="'+nm+'" title="'+nm+'">'+(lt?"늦게<br>붙이기":"")+'</button><input type="file" id="sfp" accept="image/*" hidden>':""};
+function stEditor(n,live){if(!(live||stLateCan(n))||!stOn(n))return"";return '<div class="stedit" id="sted"></div>'}
 function clampSt(){const im=stEd.img;if(!im)return;const pw=98,ph=128,sc=Math.max(pw/im.naturalWidth,ph/im.naturalHeight)*stEd.zoom,mx=(im.naturalWidth*sc-pw)/2,my=(im.naturalHeight*sc-ph)/2;stEd.ox=Math.max(-mx,Math.min(mx,stEd.ox));stEd.oy=Math.max(-my,Math.min(my,stEd.oy))}
 function drawStamp(cv,img,zoom,ox,oy){const W=cv.width,H=cv.height,g=cv.getContext("2d"),u=W/120;
   g.globalCompositeOperation="source-over";g.clearRect(0,0,W,H);g.fillStyle="#fff";g.fillRect(0,0,W,H);
@@ -2371,8 +2380,8 @@ function drawStamp(cv,img,zoom,ox,oy){const W=cv.width,H=cv.height,g=cv.getConte
   g.globalCompositeOperation="source-over"}
 function wireStamp(n){addExp(n);gPawSite();
   const b=$("#stb"),fp=$("#sfp");
-  if(b&&fp){b.onclick=()=>fp.click();fp.onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;gLoadImg(f).then(im=>{stEd={open:true,img:im,zoom:1,ox:0,oy:0};render();const ed=$("#sted");if(ed)ed.scrollIntoView({block:"nearest",behavior:"smooth"})}).catch(()=>alert("읽을 수 없는 이미지예요"))}}
-  const box=$("#sted");if(!stEd.open||!box||!stEd.img)return;
+  if(b&&fp){b.onclick=()=>fp.click();fp.onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;gLoadImg(f).then(im=>{stEd={open:true,n,img:im,zoom:1,ox:0,oy:0};render();const ed=$("#sted");if(ed)ed.scrollIntoView({block:"nearest",behavior:"smooth"})}).catch(()=>alert("읽을 수 없는 이미지예요"))}}
+  const box=$("#sted");if(!box||!stOn(n))return;
   const reset=()=>{stEd={open:false,img:null,zoom:1,ox:0,oy:0};render()};
   const st={z:stEd.zoom,ox:stEd.ox,oy:stEd.oy};
   gImgEd(box,{img:stEd.img,cw:216,ch:270,uw:120,fw:98,fh:128,grid:[11/120,11/150,98/120,128/150],cssW:180,round:false,st,
@@ -2380,11 +2389,12 @@ function wireStamp(n){addExp(n);gPawSite();
     paint:(cv,s2)=>{stEd.zoom=s2.z;stEd.ox=s2.ox;stEd.oy=s2.oy;drawStamp(cv,stEd.img,s2.z,s2.ox,s2.oy)},
     onCancel:reset,
     onSave:async(s2,say)=>{const ex=document.createElement("canvas");ex.width=108;ex.height=135;drawStamp(ex,stEd.img,s2.z,s2.ox,s2.oy);
-      const id="d"+n+"_"+me;
+      const id="d"+n+"_"+me,lt=n<today;
+      if(stampsOf(n).length){alert("그사이 이 날의 우표가 붙었어요");reset();return}
       try{const ref=db.doc(P("stamps/"+id)),ck=await ref.get();if(ck.exists){alert("이미 우표를 붙였어요");reset();return}
         say("붙이는 중…");const bl=await cvBlob(ex,"image/webp",.82),ext=bl.type==="image/webp"?".webp":".png";
         const img=await upBlob("stamps",id+"-"+Date.now()+ext,bl);
-        const o={day:n,uid:me,img,ts:Date.now()};await ref.set(o);stamps=[...stamps.filter(x=>x.id!==id),{id,...o}];reset()}
+        const o={day:n,uid:me,img,ts:Date.now()};await ref.set(o);stamps=[...stamps.filter(x=>x.id!==id),{id,...o}];reset();if(lt){const k=stEmpty().length;gToastMsg("DAY "+n+" 우표를 붙였어요"+(k?" · 빈 우표 "+k+"칸 남음":" · 빈칸을 다 채웠어요"))}}
       catch(e){say("등록 실패: 권한을 확인해 주세요");return false}}})}
 /* ===== 공용 이미지 편집기: 위 슬라이더 · 끌어서 위치 · 끄는 동안 3×3 격자 ===== */
 function gLoadImg(src){return new Promise((res,rej)=>{const im=new Image();if(typeof src==="string"&&/^https?:/.test(src))im.crossOrigin="anonymous";im.onload=()=>res(im);im.onerror=()=>rej("읽을 수 없는 이미지");im.src=typeof src==="string"?src:URL.createObjectURL(src)})}
@@ -3859,7 +3869,7 @@ function closeRoom(){if(dotUn){try{dotUn()}catch(e){}dotUn=null}dotKey="";calDot
 function openRoom(rid,pv){
   closeRoom();RSEED=Math.floor(Math.random()*1e6);RID=rid;PREVIEW=!!pv;ensured=false;
   {const L0=gLoc();if(L0&&L0.v==="room"&&L0.id===rid&&Date.now()-(L0.t||0)<GIDLE)gRT=L0.tab||null}
-  cfg=null;members={};answers={};arush={};alate={};gAnsOk=false;gMemOk=false;headers=[];says=[];stamps=[];tab=gRT&&["home","cal","write","say","more"].includes(gRT)?gRT:"home";gRT=null;sel=null;draft={};wEdit=false;editing=null;pend={};tk={};today=0;Q=[];stEd={open:false,img:null,zoom:1,ox:0,oy:0};
+  cfg=null;members={};answers={};arush={};alate={};gAnsOk=false;gMemOk=false;headers=[];says=[];stamps=[];gStOk=false;tab=gRT&&["home","cal","write","say","more"].includes(gRT)?gRT:"home";gRT=null;sel=null;draft={};wEdit=false;editing=null;pend={};tk={};today=0;Q=[];stEd={open:false,img:null,zoom:1,ox:0,oy:0};
   $("#mainApp").hidden=true;$("#roomApp").hidden=false;$("#view").innerHTML="";$("#tabs").innerHTML="";$("#talk").innerHTML="";$("#sub").textContent="불러오는 중…";$("#rtitle").textContent="";$("#rsub").hidden=true;renderBanner();window.scrollTo(0,0);
   const S=x=>{if(typeof x==="function")unsubs.push(x)};
   S(db.doc("rooms/"+rid).onSnapshot(s=>{if(RID!==rid)return;cfg=s.exists?{...s.data(),title:CONTENT.title,sub:CONTENT.sub,q:CONTENT.q,start:CONF.start}:null;
@@ -3871,7 +3881,7 @@ function openRoom(rid,pv){
   S(db.collection(P("answers")).onSnapshot({includeMetadataChanges:true},s=>{if(RID!==rid)return;const w0=gAnsOk;const lt0=alate;answers={};arush={};alate={};s.docs.forEach(x=>{answers[x.id]=x.data().a||{};arush[x.id]=x.data().r||{};alate[x.id]=x.data().l||{}});
     /* 상대가 지각 송부하면 앱 안 알림 */if(w0){const p=partner();if(p)for(const k of Object.keys(alate[p]||{}))if(!(lt0[p]||{})[k])nEvent("q","✉ 지각 송부가 도착했어요",realName(p)+" 님이 DAY "+k+" 답변을 늦게 보냈어요")}if(!(s.metadata&&s.metadata.fromCache))gAnsOk=true;tkScanSoon();if(w0===gAnsOk&&!s.docChanges().length)return;refresh()},e=>{$("#sub").textContent="데이터를 불러올 수 없어요."}));
   const L=(c,fn)=>S(db.collection(c).orderBy("ts").onSnapshot(s=>{if(RID!==rid)return;fn(s.docs.map(x=>({id:x.id,...x.data()})))}));
-  L(P("stamps"),a=>{stamps=a;refresh()});
+  L(P("stamps"),a=>{stamps=a;gStOk=true;refresh()});
   L(P("headers"),a=>{headers=a;renderBanner();if(tab==="more")refresh()});
   L(P("says"),a=>{says=a;renderSayList();renderTalk()});
   SGS=[];L(P("sgifts"),a=>{SGS=a.filter(x=>x&&x.from&&x.to&&x.n);if(sel===today&&$("#ggift"))gGiftSync(today,msgs);sgCnt();tkScanSoon()});
