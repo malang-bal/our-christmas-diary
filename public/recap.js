@@ -70,18 +70,18 @@ const span=x=>x<60?Math.max(1,Math.round(x))+"초":x<3600?Math.floor(x/60)+"분"
 /* 칭호: 위에서부터 처음 맞는 것 하나. [두 줄 이름, 이유] */
 function title(s){
   const share=(a,b)=>{let c=0;for(let h=a;h!==b;h=(h+1)%24)c+=s.hour[h];return s.chat?c/s.chat:0},pc=x=>Math.round(x*100)+"%";
-  if(s.solo)return{a:"꾸준히 쓴",b:"한 사람",why:s.both+"일 동안 답변을 남겼어요."};
-  if(s.last>=7&&s.both===s.last)return{a:"빠짐없는",b:"개근 짝꿍",why:s.last+"일 내내 둘 다 답했어요."};
-  if(s.same.length>=5&&s.same.length/s.both>=.4)return{a:"마음이 통한",b:"텔레파시 짝꿍",why:s.same.length+"일이나 같은 낱말로 답했어요."};
-  if(s.stamp>=10&&s.stamp>=s.last)return{a:"우표를 모은",b:"수집가 콤비",why:"함께 붙인 우표가 "+s.stamp+"장이에요."};
-  if(s.dice>=20&&s.dice>=s.last*2)return{a:"운을 시험한",b:"주사위 단짝",why:"주사위를 "+s.dice+"번이나 굴렸어요."};
-  if(s.chat>=100&&share(21,4)>=.4)return{a:"한밤의",b:"수다 단짝",why:"대화의 "+pc(share(21,4))+"가 밤 9시와 새벽 4시 사이에 오갔어요."};
-  if(s.chat>=100&&share(5,11)>=.35)return{a:"부지런한",b:"아침 짝꿍",why:"대화의 "+pc(share(5,11))+"가 아침에 오갔어요."};
-  if(s.callSum>=20&&s.callSum>=s.last*3)return{a:"이름 부르는",b:"다정한 사이",why:"서로의 이름을 "+s.callSum+"번 불렀어요."};
+  if(s.solo)return{a:"꾸준히 써 온",b:"한 사람",why:s.both+"일 동안 답변을 남겼어요."};
+  if(s.last>=7&&s.both===s.last)return{a:"매일을 함께",b:"채운 두 사람",why:s.last+"일 내내 둘 다 답했어요."};
+  if(s.same.length>=5&&s.same.length/s.both>=.4)return{a:"말하지 않아도",b:"통하는 사이",why:s.same.length+"일이나 같은 낱말로 답했어요."};
+  if(s.stamp>=10&&s.stamp>=s.last)return{a:"우표로 하루를",b:"남긴 두 사람",why:"함께 붙인 우표가 "+s.stamp+"장이에요."};
+  if(s.dice>=20&&s.dice>=s.last*2)return{a:"주사위에",b:"진심인 두 사람",why:"주사위를 "+s.dice+"번이나 굴렸어요."};
+  if(s.chat>=100&&share(21,4)>=.4)return{a:"밤이 깊도록",b:"이야기한 사이",why:"대화의 "+pc(share(21,4))+"가 밤 9시와 새벽 4시 사이에 오갔어요."};
+  if(s.chat>=100&&share(5,11)>=.35)return{a:"아침을 함께",b:"여는 사이",why:"대화의 "+pc(share(5,11))+"가 아침에 오갔어요."};
+  if(s.callSum>=20&&s.callSum>=s.last*3)return{a:"서로의 이름을",b:"자주 부른 사이",why:"서로의 이름을 "+s.callSum+"번 불렀어요."};
   if(s.chat>=100&&s.kk/s.chat>=1)return{a:"웃음이 많은",b:"두 사람",why:"말 한 번에 ㅋ을 평균 "+(s.kk/s.chat).toFixed(1)+"개 쳤어요."};
-  if(s.reply&&s.reply<45)return{a:"번개 같은",b:"답장 콤비",why:"답장까지 보통 "+span(s.reply)+"밖에 안 걸렸어요."};
+  if(s.reply&&s.reply<45)return{a:"기다리게",b:"하지 않는 사이",why:"답장까지 보통 "+span(s.reply)+"밖에 안 걸렸어요."};
   if(s.both&&s.charSum/(s.ans[s.ids[0]]+s.ans[s.ids[1]])>=120)return{a:"긴 편지를",b:"나눈 사이",why:"답변 하나에 평균 "+Math.round(s.charSum/(s.ans[s.ids[0]]+s.ans[s.ids[1]]))+"자를 썼어요."};
-  if(s.chat>=100&&s.chat/s.last>=50)return{a:"쉴 틈 없는",b:"수다쟁이들",why:"하루에 평균 "+Math.round(s.chat/s.last)+"번 이야기했어요."};
+  if(s.chat>=100&&s.chat/s.last>=50)return{a:"할 말이 많은",b:"두 사람",why:"하루에 평균 "+Math.round(s.chat/s.last)+"번 이야기했어요."};
   return{a:"나란히 걸은",b:"두 사람",why:s.last+"일의 질문을 함께 지나왔어요."}}
 if(typeof module!=="undefined"&&module.exports){module.exports={calc,words,title,span,PART};return}
 
@@ -188,7 +188,7 @@ html.rcp-on{overflow:hidden}html.rcp-on #roomApp{opacity:0!important;pointer-eve
 #rcp .fl{padding-top:14px;border-top:1.5px solid var(--l)}#rcp .fl small{display:block;font-size:13px;font-weight:700;color:var(--m)}#rcp .fl>b{display:block;font-size:16px;line-height:1.45;margin:1px 0 6px}#rcp .fl p{display:flex;gap:9px;margin:5px 0 0;font-size:15px;line-height:1.55}#rcp .fl i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:7px}
 #rcp .sts{margin:auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}#rcp .sts img{width:76px;height:auto;max-height:96px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 #rcp .its{margin:auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#rcp .its div{padding:16px 14px;border-radius:10px;background:var(--s)}#rcp .its b{display:block;font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.05em;color:var(--k)}#rcp .its small{font-size:16px;margin-left:2px}#rcp .its span{font-size:14px;line-height:1.4;display:block;margin-top:4px}
-#rcp .ttl{font-size:clamp(40px,13vw,52px);line-height:1.12;font-weight:900;letter-spacing:-.06em;color:var(--k)}#rcp .mk{margin:2px 0 0 4px;transform:rotate(-10deg);transform-origin:30% 50%;opacity:.9}#rcp .mk .pm{display:block;max-width:100%}
+#rcp .ttl{font-size:clamp(32px,12vw,52px);line-height:1.12;font-weight:900;letter-spacing:-.06em;color:var(--k)}#rcp .mk{margin:2px 0 0 4px;transform:rotate(-10deg);transform-origin:30% 50%;opacity:.9}#rcp .mk .pm{display:block;max-width:100%}
 #rcp .nx{display:flex;flex-direction:column;gap:8px}#rcp .b1,#rcp .b2{min-height:48px;border:0;border-radius:10px;padding:0 16px;font-size:16px;font-weight:700;background:var(--rc-btn);color:var(--rc-bon)}#rcp .b2{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--l,currentColor)}#rcp .b1:disabled{opacity:.55;cursor:default}
 #rcp .nav{flex:none;width:100%;max-width:440px;margin:0 auto;padding:0 20px 14px;display:flex;align-items:center;gap:12px}#rcp .nav .mid{flex:1;text-align:center;font-size:14px}
 #rcp .rb{flex:none;width:48px;height:48px;border:0;border-radius:50%;padding:0;background:var(--rc-paper);color:var(--rc-text);display:flex;align-items:center;justify-content:center}#rcp .rb:disabled{opacity:.35;cursor:default}
