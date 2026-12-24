@@ -1741,8 +1741,9 @@ function gChrome(){setTimeout(gTodayBtn,0);applyPaper(editing==="room"&&tab==="m
   if(tab==="home")requestAnimationFrame(gFitBar)}
 function viewHome(){const T=Q.length;
   const cta=today<1?'<div class="gcta off">시작까지 '+(1-today)+'일 남았어요</div>':'<button class="gcta" id="gopen" type="button">'+(today>T?"지난 문답 모아보기":"오늘 문답 확인하기")+GAR+'</button>';
-  $("#view").innerHTML='<div class="ghome"><div class="gseg gsay" id="hs1" role="button" tabindex="0" hidden></div><div class="gseg gsay" id="hs2" role="button" tabindex="0" hidden></div><div class="gseg gend">'+cta+'</div></div>';
+  $("#view").innerHTML='<div class="ghome"><div class="gseg gsay" id="hs1" role="button" tabindex="0" hidden></div><div class="gseg gsay" id="hs2" role="button" tabindex="0" hidden></div>'+(window.RCP&&RCP.ended()?'<div class="gseg grcps">'+RCP.home()+'</div>':"")+'<div class="gseg gend">'+cta+'</div></div>';
   const o=$("#gopen");if(o)o.onclick=()=>gTear(o,()=>{tab="cal";sel=today>=1&&today<=T?today:null;stopChat();render();window.scrollTo(0,0)});
+  try{window.RCP&&RCP.wire()}catch(e){}
   homeSays();try{window.gBgmMount&&gBgmMount()}catch(e){}}
 /* 홈 한마디 순서 (이 기기에서만): "p" = 상대 먼저(기본), "me" = 나 먼저 */
 function gSayOrd(){try{return localStorage.getItem("o30.sayo")==="me"?"me":"p"}catch(e){return"p"}}
@@ -2980,7 +2981,9 @@ async function buildBackup(ret){
       return '<div class="say th">'+re.map(y=>'<div class="tp">'+avH(y.uid)+'<div class="sb"><b>'+esc(realName(y.uid))+'</b> <span class="t">'+fmt(y.ts)+'</span><div class="stx">'+esc(y.text)+'</div></div></div>').join("")+'<div class="tm">'+avH(id)+me1+'</div></div>'};
     const sayPanels=order.map((id,i)=>{const arr=says.filter(x=>x.uid===id).sort((a,b)=>b.ts-a.ts);return '<div class="pn" id="p'+(i+1)+'"><div class="sheet">'+(arr.length?arr.map(x=>sayItem(x,id)).join(""):'<p class="none">아직 한마디가 없어요</p>')+'</div></div>'}).join("");
     const gIdx=order.length+1,gfPanel=gBkGiftPanel(order,ALLG,gIdx);
-    const tabs='<button class="on" onclick="T(0)">전체 기록</button>'+order.map((id,i)=>'<button onclick="T('+(i+1)+')">'+esc(realName(id))+'의 한마디</button>').join("")+'<button onclick="T('+gIdx+')">선물</button>';
+    /* 문답이 끝났으면 결산서 그림도 한 칸 넣어요 (recap.js) */
+    const rcImg=window.RCP?await RCP.backup():"",rcPanel=rcImg?'<div class="pn" id="p'+(gIdx+1)+'"><img src="'+rcImg+'" alt="결산서" style="display:block;width:100%;max-width:480px;margin:0 auto;border-radius:12px"></div>':"";
+    const tabs='<button class="on" onclick="T(0)">전체 기록</button>'+order.map((id,i)=>'<button onclick="T('+(i+1)+')">'+esc(realName(id))+'의 한마디</button>').join("")+'<button onclick="T('+gIdx+')">선물</button>'+(rcImg?'<button onclick="T('+(gIdx+1)+')">결산</button>':"");
     const D={me,order,says:{},av:{}};order.forEach(id=>{D.says[id]=says.filter(x=>x.uid===id).map(x=>esc(x.text));D.av[id]=avH(id)});
     const json=JSON.stringify(D).replace(/</g,"\\u003c");
     const n4=c=>`radial-gradient(circle at 0 0,transparent 11px,${c} 11.5px) left top/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 11px,${c} 11.5px) right top/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 11px,${c} 11.5px) left bottom/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 11px,${c} 11.5px) right bottom/51% 51% no-repeat`;
@@ -3029,7 +3032,7 @@ document.querySelectorAll(".seg.s1,.seg.s2").forEach(function(e){e.onclick=talk}
 var im=document.querySelectorAll(".ban img");if(im.length>1){var k=0;setInterval(function(){im[k].classList.remove("on");k=(k+1)%im.length;im[k].classList.add("on")},4000)}`;
     const cover='<div class="tk"><div class="cov">'+(hd.length?'<div class="ban">'+hd.map((h,i)=>'<img class="'+(i?"":"on")+'" src="'+h.u+'" style="object-position:50% '+(+h.y||50)+'%" alt="">').join("")+'</div>':"")+'<div class="adm">ADMIT TWO · No. '+String(T).padStart(4,"0")+'</div><h1>'+esc(cfg.title||"")+'</h1>'+(cfg.sub?'<div class="sub">'+esc(cfg.sub)+'</div>':'<div class="sub">'+esc(names)+'</div>')+(e8?gBar(e8)+'<span class="bn">'+e8+'</span>':"")+'</div>'+
       order.map((id,i)=>'<div class="seg s'+(i+1)+'" id="s'+(i+1)+'" title="눌러서 다른 한마디 보기"></div>').join("")+'<div class="seg end">'+esc(names)+' · 함께한 '+last+'일의 기록</div></div>';
-    let html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cfg.title)} · ${esc(names)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"><style>${css}${gBkGiftCss(C)}</style></head><body><main>${cover}<nav>${tabs}</nav><div class="pn on" id="p0">${days||'<p class="none" style="color:'+C.on+'">아직 열린 날이 없어요</p>'}</div>${sayPanels}${gfPanel}<footer>${esc(names)} · ${esc(cfg.title||"")} · 함께한 ${last}일의 기록<br>마찰@4_nb_, 「크리스마스를 기다리는 30문답」 · 질문의 저작권은 원작자에게 있습니다.</footer></main><script id="d" type="application/json">${json}<\/script><script>${SCRIPT+";"+pawPlace.toString()+";document.querySelectorAll('.body .paw').forEach(function(p){pawPlace(p.parentNode,p)})"}<\/script></body></html>`;
+    let html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cfg.title)} · ${esc(names)}</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"><style>${css}${gBkGiftCss(C)}</style></head><body><main>${cover}<nav>${tabs}</nav><div class="pn on" id="p0">${days||'<p class="none" style="color:'+C.on+'">아직 열린 날이 없어요</p>'}</div>${sayPanels}${gfPanel}${rcPanel}<footer>${esc(names)} · ${esc(cfg.title||"")} · 함께한 ${last}일의 기록<br>마찰@4_nb_, 「크리스마스를 기다리는 30문답」 · 질문의 저작권은 원작자에게 있습니다.</footer></main><script id="d" type="application/json">${json}<\/script><script>${SCRIPT+";"+pawPlace.toString()+";document.querySelectorAll('.body .paw').forEach(function(p){pawPlace(p.parentNode,p)})"}<\/script></body></html>`;
     {const us=new Set([...stamps.map(x=>x.img),...Object.values(members).map(m=>m.img)].filter(u=>/^https?:/.test(String(u||""))));let miss=0;
       for(const u of us){const d=await toData(u);if(d.startsWith("data:"))html=html.split(u).join(d);else miss++}
       if(miss)alert("이미지 "+miss+"개는 파일 안에 넣지 못했어요. 사이트가 지워지면 그 이미지는 보이지 않아요.")}
@@ -4254,5 +4257,7 @@ window.__boot=boot;if(window.__fbGo)window.__fbGo();
     addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true)},{passive:true});
 })();
 </script>
+<!-- 결산 · 톺아보기 · 간직하기 (2인용과 공개용이 같은 파일) -->
+<script src="recap.js?v=1"></script>
 </body>
 </html>
