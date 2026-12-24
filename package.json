@@ -4,6 +4,7 @@
   "description": "크리스마스 30문답 공개판 — 보안 규칙 테스트와 배포 도구",
   "scripts": {
     "test:rules": "firebase emulators:exec --only firestore,storage --project demo-christmas \"node --test --test-concurrency=1 tests/rules.test.mjs\"",
+    "test:recap": "node --test tests/recap.test.mjs",
     "emulators": "firebase emulators:start --project demo-christmas",
     "deploy:dev": "firebase deploy --project dev",
     "deploy:prod": "firebase deploy --project prod"
