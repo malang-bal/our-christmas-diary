@@ -71,17 +71,17 @@ const span=x=>x<60?Math.max(1,Math.round(x))+"초":x<3600?Math.floor(x/60)+"분"
 function title(s){
   const share=(a,b)=>{let c=0;for(let h=a;h!==b;h=(h+1)%24)c+=s.hour[h];return s.chat?c/s.chat:0},pc=x=>Math.round(x*100)+"%";
   if(s.solo)return{a:"꾸준히 써 온",b:"한 사람",why:s.both+"일 동안 답변을 남겼어요."};
-  if(s.last>=7&&s.both===s.last)return{a:"매일을 함께",b:"채운 두 사람",why:s.last+"일 내내 둘 다 답했어요."};
+  if(s.last>=7&&s.both===s.last)return{a:"하루도 안 빠진",b:"개근 짝꿍",why:s.last+"일 내내 둘 다 답했어요."};
   if(s.same.length>=5&&s.same.length/s.both>=.4)return{a:"말하지 않아도",b:"통하는 사이",why:s.same.length+"일이나 같은 낱말로 답했어요."};
-  if(s.stamp>=10&&s.stamp>=s.last)return{a:"우표로 하루를",b:"남긴 두 사람",why:"함께 붙인 우표가 "+s.stamp+"장이에요."};
+  if(s.stamp>=10&&s.stamp>=s.last)return{a:"못 말리는",b:"우표 수집가들",why:"함께 붙인 우표가 "+s.stamp+"장이에요."};
   if(s.dice>=20&&s.dice>=s.last*2)return{a:"주사위에",b:"진심인 두 사람",why:"주사위를 "+s.dice+"번이나 굴렸어요."};
-  if(s.chat>=100&&share(21,4)>=.4)return{a:"밤이 깊도록",b:"이야기한 사이",why:"대화의 "+pc(share(21,4))+"가 밤 9시와 새벽 4시 사이에 오갔어요."};
+  if(s.chat>=100&&share(21,4)>=.4)return{a:"밤새 떠드는",b:"수다 단짝",why:"대화의 "+pc(share(21,4))+"가 밤 9시와 새벽 4시 사이에 오갔어요."};
   if(s.chat>=100&&share(5,11)>=.35)return{a:"아침을 함께",b:"여는 사이",why:"대화의 "+pc(share(5,11))+"가 아침에 오갔어요."};
-  if(s.callSum>=20&&s.callSum>=s.last*3)return{a:"서로의 이름을",b:"자주 부른 사이",why:"서로의 이름을 "+s.callSum+"번 불렀어요."};
+  if(s.callSum>=20&&s.callSum>=s.last*3)return{a:"이름만 불러도",b:"좋은 사이",why:"서로의 이름을 "+s.callSum+"번 불렀어요."};
   if(s.chat>=100&&s.kk/s.chat>=1)return{a:"웃음이 많은",b:"두 사람",why:"말 한 번에 ㅋ을 평균 "+(s.kk/s.chat).toFixed(1)+"개 쳤어요."};
-  if(s.reply&&s.reply<45)return{a:"기다리게",b:"하지 않는 사이",why:"답장까지 보통 "+span(s.reply)+"밖에 안 걸렸어요."};
+  if(s.reply&&s.reply<45)return{a:"칼답이 오가는",b:"환상의 콤비",why:"답장까지 보통 "+span(s.reply)+"밖에 안 걸렸어요."};
   if(s.both&&s.charSum/(s.ans[s.ids[0]]+s.ans[s.ids[1]])>=120)return{a:"긴 편지를",b:"나눈 사이",why:"답변 하나에 평균 "+Math.round(s.charSum/(s.ans[s.ids[0]]+s.ans[s.ids[1]]))+"자를 썼어요."};
-  if(s.chat>=100&&s.chat/s.last>=50)return{a:"할 말이 많은",b:"두 사람",why:"하루에 평균 "+Math.round(s.chat/s.last)+"번 이야기했어요."};
+  if(s.chat>=100&&s.chat/s.last>=50)return{a:"대화가 끊이지",b:"않는 사이",why:"하루에 평균 "+Math.round(s.chat/s.last)+"번 이야기했어요."};
   return{a:"나란히 걸은",b:"두 사람",why:s.last+"일의 질문을 함께 지나왔어요."}}
 if(typeof module!=="undefined"&&module.exports){module.exports={calc,words,title,span,PART};return}
 
